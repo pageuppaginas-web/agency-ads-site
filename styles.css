@@ -215,7 +215,7 @@ h2 { margin-bottom: 0; font-size: clamp(2.8rem, 5vw, 4.65rem); font-weight: 500;
 .back-top:hover { color: var(--gold); }
 .footer-inner small { grid-column: 1 / -1; padding-top: 11px; border-top: 1px solid var(--line); color: #625d53; font-size: .72rem; }
 .site-footer { padding-bottom: 84px; }
-.whatsapp-float { position: fixed; z-index: 40; right: 20px; bottom: 20px; display: flex; width: 54px; height: 54px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: linear-gradient(135deg, #86621e, #ae873b); box-shadow: 0 9px 24px rgba(83,61,19,.25); color: #fff; transition: transform .2s, box-shadow .2s; }
+.whatsapp-float { position: fixed; z-index: 40; right: 12px; bottom: 12px; display: flex; width: 54px; height: 54px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: linear-gradient(135deg, #86621e, #ae873b); box-shadow: 0 9px 24px rgba(83,61,19,.25); color: #fff; transition: transform .2s, box-shadow .2s; }
 .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(83,61,19,.3); }
 .whatsapp-float.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
 .whatsapp-float svg { display: block; width: 30px; height: 30px; fill: #fff; }
@@ -349,7 +349,7 @@ h2 { margin-bottom: 0; font-size: clamp(2.8rem, 5vw, 4.65rem); font-weight: 500;
   .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
   .footer-brand img { width: 127px; height: 52px; }
   .footer-brand .brand-tagline { font-size: .43rem; }
-  .whatsapp-float { z-index: 50; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(34px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; }
+  .whatsapp-float { z-index: 50; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; }
 }
 @media (max-width: 390px) {
   .section-wrap, .header-inner { width: calc(100% - 32px); }
