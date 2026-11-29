@@ -251,6 +251,7 @@ h2 { margin-bottom: 0; font-size: clamp(2.8rem, 5vw, 4.65rem); font-weight: 500;
   .main-nav.is-open { display: flex; flex-direction: column; }
   .main-nav > a:not(.nav-cta) { padding: 12px 4px; border-bottom: 1px solid #eee8dc; }
   .nav-cta { align-self: flex-start; margin-top: 13px; }
+  .hero::before { right: 0; width: 100%; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 15px; padding-block: 28px 60px; }
   .hero-copy { display: contents; }
   .hero-copy > .eyebrow { margin: 0; font-size: .63rem; }
