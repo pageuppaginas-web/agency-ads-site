@@ -257,14 +257,14 @@ h2 { margin-bottom: 0; font-size: clamp(2.8rem, 5vw, 4.65rem); font-weight: 500;
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 15px; padding-block: 28px 60px; }
   .hero-copy { display: contents; }
   .hero-copy > .eyebrow { margin: 0; font-size: .63rem; }
-  .hero-copy > h1 { max-width: 580px; margin: 0; font-size: clamp(3.55rem, 12vw, 5rem); }
+  .hero-copy > h1 { max-width: 580px; margin: 0; font-size: clamp(2.25rem, 9.2vw, 3rem); line-height: 1.05; }
   .hero-copy > .hero-lede { max-width: 530px; margin: 0; font-size: .96rem; }
   .hero-copy > .hero-actions { align-items: flex-start; gap: 15px; margin: 0; }
-  .hero-actions .button { min-height: 49px; padding-inline: 17px; font-size: .8rem; }
+  .hero-actions .button { min-height: 52px; width: min(100%, 360px); padding-inline: 17px; font-size: .8rem; }
   .hero-actions .text-link { padding-block: 13px; font-size: .79rem; }
   .hero-copy > .hero-highlights { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; padding-top: 16px; }
   .hero-highlights li { font-size: .78rem; }
-  .hero-photo { grid-column: auto; grid-row: auto; width: min(100%, 320px); aspect-ratio: 4 / 5; align-self: center; justify-self: center; border-radius: 18px; margin: 4px 0; }
+  .hero-photo { grid-column: auto; grid-row: auto; width: min(100%, 260px); aspect-ratio: 4 / 5; align-self: center; justify-self: center; border-radius: 18px; margin: 4px 0; }
   .hero-photo img { object-fit: contain; object-position: center; }
   .photo-index { top: 22px; left: 21px; font-size: .57rem; }
   .hero-photo figcaption { right: 20px; bottom: 23px; left: 21px; }
@@ -349,7 +349,8 @@ h2 { margin-bottom: 0; font-size: clamp(2.8rem, 5vw, 4.65rem); font-weight: 500;
   .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
   .footer-brand img { width: 127px; height: 52px; }
   .footer-brand .brand-tagline { font-size: .43rem; }
-  .whatsapp-float { z-index: 50; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; }
+  .whatsapp-float { z-index: 50; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; }
+  .whatsapp-float svg { width: 24px; height: 24px; }
 }
 @media (max-width: 390px) {
   .section-wrap, .header-inner { width: calc(100% - 32px); }
