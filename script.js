@@ -76,6 +76,30 @@ if (leadForm) {
 const year = document.querySelector('#current-year');
 if (year) year.textContent = String(new Date().getFullYear());
 
+const floatingWhatsapp = document.querySelector('.whatsapp-float');
+if (floatingWhatsapp && leadForm) {
+  let whatsappUpdateFrame = 0;
+  const updateFloatingWhatsapp = () => {
+    const buttonRect = floatingWhatsapp.getBoundingClientRect();
+    const formRect = leadForm.getBoundingClientRect();
+    const overlapsForm = buttonRect.left < formRect.right && buttonRect.right > formRect.left &&
+      buttonRect.top < formRect.bottom && buttonRect.bottom > formRect.top;
+    floatingWhatsapp.classList.toggle('is-hidden', overlapsForm);
+    floatingWhatsapp.setAttribute('aria-hidden', String(overlapsForm));
+  };
+  const scheduleWhatsappUpdate = () => {
+    if (whatsappUpdateFrame) return;
+    whatsappUpdateFrame = window.requestAnimationFrame(() => {
+      whatsappUpdateFrame = 0;
+      updateFloatingWhatsapp();
+    });
+  };
+  window.addEventListener('scroll', scheduleWhatsappUpdate, { passive: true });
+  window.addEventListener('resize', scheduleWhatsappUpdate);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleWhatsappUpdate);
+  scheduleWhatsappUpdate();
+}
+
 const revealItems = document.querySelectorAll('.reveal');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
