@@ -18,6 +18,14 @@ if (menuToggle && mainNav) {
       mainNav.classList.remove('is-open');
     });
   });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Abrir menu');
+    mainNav.classList.remove('is-open');
+    menuToggle.focus();
+  });
 }
 
 const leadForm = document.querySelector('#lead-form');
@@ -47,17 +55,21 @@ if (leadForm) {
       `Canais que quero avaliar: ${channelLabels[selectedChannels] || 'Ainda não defini'}`,
     ].join('\n');
     const whatsappUrl = `https://wa.me/5577988180629?text=${encodeURIComponent(message)}`;
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
 
-    const whatsappLink = document.createElement('a');
-    whatsappLink.href = whatsappUrl;
-    whatsappLink.target = '_blank';
-    whatsappLink.rel = 'noopener noreferrer';
-    whatsappLink.hidden = true;
-    document.body.append(whatsappLink);
-    whatsappLink.click();
-    whatsappLink.remove();
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      formStatus.textContent = 'Abrimos uma mensagem com suas respostas. Revise e toque em Enviar no WhatsApp para concluir.';
+      return;
+    }
 
-    formStatus.textContent = 'Abrimos uma mensagem com suas respostas. Revise e toque em Enviar no WhatsApp para concluir.';
+    formStatus.textContent = 'O navegador bloqueou a nova janela. Use este link para continuar: ';
+    const fallbackLink = document.createElement('a');
+    fallbackLink.href = whatsappUrl;
+    fallbackLink.target = '_blank';
+    fallbackLink.rel = 'noopener noreferrer';
+    fallbackLink.textContent = 'Abrir WhatsApp';
+    formStatus.append(fallbackLink);
   });
 }
 
