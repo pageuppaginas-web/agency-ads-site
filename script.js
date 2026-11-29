@@ -81,11 +81,15 @@ if (floatingWhatsapp && leadForm) {
   let whatsappUpdateFrame = 0;
   const updateFloatingWhatsapp = () => {
     const buttonRect = floatingWhatsapp.getBoundingClientRect();
-    const formRect = leadForm.getBoundingClientRect();
-    const overlapsForm = buttonRect.left < formRect.right && buttonRect.right > formRect.left &&
-      buttonRect.top < formRect.bottom && buttonRect.bottom > formRect.top;
-    floatingWhatsapp.classList.toggle('is-hidden', overlapsForm);
-    floatingWhatsapp.setAttribute('aria-hidden', String(overlapsForm));
+    const blockers = [leadForm, ...document.querySelectorAll('.button')];
+    const overlapsInteractiveContent = blockers.some((blocker) => {
+      if (blocker.getClientRects().length === 0) return false;
+      const blockerRect = blocker.getBoundingClientRect();
+      return buttonRect.left < blockerRect.right && buttonRect.right > blockerRect.left &&
+        buttonRect.top < blockerRect.bottom && buttonRect.bottom > blockerRect.top;
+    });
+    floatingWhatsapp.classList.toggle('is-hidden', overlapsInteractiveContent);
+    floatingWhatsapp.setAttribute('aria-hidden', String(overlapsInteractiveContent));
   };
   const scheduleWhatsappUpdate = () => {
     if (whatsappUpdateFrame) return;

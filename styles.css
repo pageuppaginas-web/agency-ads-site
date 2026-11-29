@@ -349,7 +349,7 @@ h2 { margin-bottom: 0; font-size: clamp(2.8rem, 5vw, 4.65rem); font-weight: 500;
   .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
   .footer-brand img { width: 127px; height: 52px; }
   .footer-brand .brand-tagline { font-size: .43rem; }
-  .whatsapp-float { z-index: 50; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; }
+  .whatsapp-float { z-index: 50; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; }
   .whatsapp-float svg { width: 24px; height: 24px; }
 }
 @media (max-width: 390px) {
