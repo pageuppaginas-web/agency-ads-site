@@ -39,11 +39,11 @@ if (leadForm) {
       integrado: 'Google Ads + Meta Ads',
     };
     const message = [
-      'Olá! Vim pelo site da Agency Ads e gostaria de conversar sobre tráfego pago.',
+      'Olá! Vim pelo site da Agency Ads e gostaria de conversar sobre anúncios para minha clínica de estética.',
       '',
       `Nome: ${name}`,
-      `Segmento do negócio: ${business}`,
-      `Meu objetivo: ${goal}`,
+      `Clínica, especialidade e cidade: ${business}`,
+      `O que a clínica quer melhorar: ${goal}`,
       `Canais que quero avaliar: ${channelLabels[selectedChannels] || 'Ainda não defini'}`,
     ].join('\n');
     const whatsappUrl = `https://wa.me/5577988180629?text=${encodeURIComponent(message)}`;
