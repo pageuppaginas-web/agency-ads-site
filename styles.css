@@ -217,12 +217,18 @@ h2 { margin-bottom: 0; font-size: clamp(2.8rem, 5vw, 4.65rem); font-weight: 500;
 .site-footer { padding-bottom: 84px; }
 .whatsapp-float { position: fixed; z-index: 40; right: 12px; bottom: 12px; display: flex; width: 54px; height: 54px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: linear-gradient(135deg, #86621e, #ae873b); box-shadow: 0 9px 24px rgba(83,61,19,.25); color: #fff; transition: transform .2s, box-shadow .2s; }
 .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(83,61,19,.3); }
+.whatsapp-float::before { position: absolute; inset: 0; border: 2px solid rgba(174,135,59,.7); border-radius: inherit; content: ""; pointer-events: none; animation: whatsapp-soft-ring 2.8s ease-out infinite; }
 .whatsapp-float.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
-.whatsapp-float svg { display: block; width: 30px; height: 30px; fill: #fff; }
+.whatsapp-float svg { position: relative; z-index: 1; display: block; width: 30px; height: 30px; fill: #fff; }
+@keyframes whatsapp-soft-ring {
+  0% { opacity: .7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
 
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
 .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
+  .whatsapp-float::before { animation: none; opacity: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
