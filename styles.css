@@ -419,6 +419,7 @@ h1 span, h2 span { color: var(--accent); font-weight: 700; }
   .header-inner { min-height: 76px; }
   .brand img { width: 140px; height: 58px; }
   .hero { min-height: 610px; padding-block: 58px 70px; }
+  .hero-photo { aspect-ratio: 4 / 5.2; }
 }
 @media (max-width: 720px) {
   .hero-copy > h1 { font-size: clamp(2.25rem, 9.2vw, 2.7rem); font-weight: 700; line-height: 1.08; }
