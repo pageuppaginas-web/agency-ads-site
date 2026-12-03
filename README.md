@@ -1,17 +1,29 @@
-# Agency Ads — site institucional
+# AGENCY ADS BRASIL
 
-Este repositório contém uma cópia estática do site da Agency Ads. Os arquivos principais são `index.html`, `styles.css`, `script.js` e `assets/agency-ads-logo.png`.
+Site institucional da AGENCY ADS BRASIL, agência de marketing digital e tráfego pago para empresas de diferentes segmentos.
 
-## Visualizar localmente
+## Stack
 
-Com Python 3 instalado, execute na raiz do repositório:
+React, TypeScript e Vite. A experiência do site é estática; o formulário é demonstrativo e os links de contato abrem diretamente o WhatsApp comercial.
+
+## Desenvolvimento e build
+
+Requer Node.js 24 e pnpm 10.18.0.
 
 ```bash
-python3 -m http.server 8000
+pnpm install --frozen-lockfile
+pnpm dev:static
 ```
 
-Depois acesse `http://localhost:8000`.
+Para validar os tipos e gerar os arquivos estáticos:
 
-O formulário prepara uma mensagem com as respostas e abre o WhatsApp `+55 77 98818-0629` para revisão e envio pelo visitante. O site não armazena os dados do formulário.
+```bash
+pnpm check
+pnpm build:static
+```
 
-O manifesto `manus-routes.json` é mantido para referência do projeto Manus; a navegação estática do site funciona sem ele.
+Os arquivos finais são gerados em `dist/public`. A Vercel está configurada para usar a raiz do repositório, instalar as dependências com o lockfile e publicar essa pasta.
+
+## Contato
+
+O botão do WhatsApp abre uma conversa com o contato comercial já utilizado no site anterior da agência.

@@ -1,0 +1,2 @@
+# Unified diff patch context lines require a leading space by format.
+patches/*.patch whitespace=-blank-at-eol,-blank-at-eof
