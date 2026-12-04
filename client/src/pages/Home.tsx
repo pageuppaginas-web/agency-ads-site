@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 
-const HERO_IMAGE = "/manus-storage/public/async-images/3G472RqJai9PgBhR43CHaW/image-1.webp";
+const HERO_IMAGE = "/manus-storage/public/async-images/OzSvuw27wJQz2MEjvvkm8R/image-1.webp";
 const LOGO_IMAGE = "/images/agency-ads-brasil-compact.svg";
 const WHATSAPP_ICON = "/images/whatsapp-icon.png";
 const WHATSAPP_URL = "https://wa.me/5577988180629";
@@ -186,15 +186,15 @@ export default function Home() {
               </div>
               <div className="hero-note">
                 <span className="hero-note-line" />
-                <p>Estratégia pensada para o seu negócio.<br /><strong>Sem receita pronta.</strong></p>
+                <p>Estratégia orientada por dados.<br /><strong>Campanhas alinhadas às suas metas.</strong></p>
               </div>
             </div>
 
-            <div className="hero-visual" aria-label="Arte abstrata de estratégia e crescimento">
+            <div className="hero-visual" aria-label="Painéis de campanhas digitais e análise de desempenho">
               <div className="visual-orbit orbit-one" aria-hidden="true" />
               <div className="visual-orbit orbit-two" aria-hidden="true" />
               <div className="hero-image-frame">
-                <img src={HERO_IMAGE} alt="Composição abstrata de fitas azuis translúcidas em movimento ascendente" />
+                <img src={HERO_IMAGE} alt="Painel de campanhas de marketing digital com criativo, segmentação e gráficos de desempenho" />
               </div>
               <div className="visual-label visual-label-top">
                 <span className="visual-label-icon"><TrendingUp size={17} /></span>

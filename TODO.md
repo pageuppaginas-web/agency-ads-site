@@ -22,4 +22,5 @@
 - [x] Substituir a logo grande por uma versão horizontal compacta e responsiva no cabeçalho e rodapé.
 - [x] Manter o WhatsApp comercial +55 77 98818-0629 como único canal de contato e remover o botão flutuante e os links que abriam uma conversa direta sem passar pelo formulário.
 - [x] Abrir o WhatsApp somente depois do envio do formulário completo, com os dados preparados em uma mensagem codificada para revisão do usuário.
-- [x] Trocar a ilustração da hero por uma arte abstrata em tons azuis e reorganizar a composição móvel para reduzir sobreposições e excesso de altura.
+- [x] Usar na hero uma arte que represente campanhas, anúncios e análise de desempenho em marketing digital; reorganizar a composição móvel para reduzir sobreposições e excesso de altura.
+- [x] Usar junto às chamadas uma mensagem diretamente relacionada ao trabalho da agência: “Estratégia orientada por dados. Campanhas alinhadas às suas metas.”
