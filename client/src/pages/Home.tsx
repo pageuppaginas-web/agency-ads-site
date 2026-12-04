@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,8 +19,9 @@ import {
   X,
 } from "lucide-react";
 
-const HERO_IMAGE = "/manus-storage/public/async-images/29DkvpZS9OZfl9mWBoU4zt/image-1.webp";
-const LOGO_IMAGE = "/images/agency-ads-brasil-logo-transparent-web.png";
+const HERO_IMAGE = "/manus-storage/public/async-images/3G472RqJai9PgBhR43CHaW/image-1.webp";
+const LOGO_IMAGE = "/images/agency-ads-brasil-compact.svg";
+const WHATSAPP_ICON = "/images/whatsapp-icon.png";
 const WHATSAPP_URL = "https://wa.me/5577988180629";
 
 const navigation = [
@@ -110,6 +111,26 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const segment = String(formData.get("segment") ?? "").trim();
+    const objective = String(formData.get("message") ?? "").trim();
+    const message = [
+      "Olá, vim pelo site da AGENCY ADS BRASIL e gostaria de conversar.",
+      "",
+      `Nome: ${name}`,
+      `E-mail: ${email}`,
+      `Segmento: ${segment}`,
+      `Objetivo: ${objective}`,
+    ].join("\n");
+
+    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <main>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -169,11 +190,11 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-visual" aria-label="Ilustração de crescimento e análise de campanhas">
+            <div className="hero-visual" aria-label="Arte abstrata de estratégia e crescimento">
               <div className="visual-orbit orbit-one" aria-hidden="true" />
               <div className="visual-orbit orbit-two" aria-hidden="true" />
               <div className="hero-image-frame">
-                <img src={HERO_IMAGE} alt="Ilustração abstrata de um painel digital e seta ascendente em tons de azul" />
+                <img src={HERO_IMAGE} alt="Composição abstrata de fitas azuis translúcidas em movimento ascendente" />
               </div>
               <div className="visual-label visual-label-top">
                 <span className="visual-label-icon"><TrendingUp size={17} /></span>
@@ -335,13 +356,13 @@ export default function Home() {
             <div className="contact-panel">
               <div className="contact-panel-heading">
                 <span className="contact-panel-icon"><Sparkles size={18} aria-hidden="true" /></span>
-                <div><h3>Vamos começar por aqui</h3><p>Deixe seus dados para iniciar uma conversa.</p></div>
+              <div><h3>Vamos começar por aqui</h3><p>Preencha os dados para iniciar sua conversa pelo WhatsApp.</p></div>
               </div>
-              <div className="contact-form" aria-label="Formulário visual de contato">
-                <label>Seu nome<input type="text" name="name" placeholder="Como podemos chamar você?" autoComplete="name" /></label>
-                <label>E-mail profissional<input type="email" name="email" placeholder="voce@empresa.com.br" autoComplete="email" /></label>
+              <form className="contact-form" aria-label="Formulário de contato da AGENCY ADS BRASIL" onSubmit={handleContactSubmit}>
+                <label>Seu nome<input type="text" name="name" placeholder="Como podemos chamar você?" autoComplete="name" required /></label>
+                <label>E-mail profissional<input type="email" name="email" placeholder="voce@empresa.com.br" autoComplete="email" required /></label>
                 <label>O que melhor descreve sua empresa?
-                  <select name="segment" defaultValue="">
+                  <select name="segment" defaultValue="" required>
                     <option value="" disabled>Selecione um segmento</option>
                     <option>E-commerce</option>
                     <option>Saúde e bem-estar</option>
@@ -354,18 +375,14 @@ export default function Home() {
                   </select>
                 </label>
                 <label>O que você gostaria de melhorar?
-                  <textarea name="message" rows={3} placeholder="Conte um pouco sobre os seus objetivos..." />
+                  <textarea name="message" rows={3} placeholder="Conte um pouco sobre os seus objetivos..." required />
                 </label>
-                <button className="button button-submit" type="button" disabled aria-disabled="true">
-                  Envio em configuração <ArrowRight size={17} aria-hidden="true" />
+                <button className="button button-submit" type="submit">
+                  <img src={WHATSAPP_ICON} alt="" aria-hidden="true" />
+                  Abrir conversa no WhatsApp <ArrowUpRight size={17} aria-hidden="true" />
                 </button>
-                <p className="form-note">Este formulário é demonstrativo e ainda não envia mensagens. Configure seu canal de atendimento para ativar o envio.</p>
-              </div>
-              <a className="whatsapp-placeholder" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Conversar com a Agency Ads Brasil pelo WhatsApp">
-                <span className="whatsapp-icon"><MessageCircle size={19} aria-hidden="true" /></span>
-                <div><strong>Prefere conversar pelo WhatsApp?</strong><small>Fale diretamente com a nossa equipe.</small></div>
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+                <p className="form-note">O WhatsApp abrirá com seus dados prontos para você revisar e enviar. Nada é enviado antes da sua confirmação.</p>
+              </form>
             </div>
           </div>
         </section>
@@ -390,12 +407,6 @@ export default function Home() {
           <span>Presença digital com estratégia.</span>
         </div>
       </footer>
-      <aside className="whatsapp-floating" aria-label="Contato pelo WhatsApp">
-        <a className="whatsapp-floating-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Conversar com a Agency Ads Brasil pelo WhatsApp">
-          <MessageCircle size={21} aria-hidden="true" />
-          <span>WhatsApp</span>
-        </a>
-      </aside>
     </main>
   );
 }

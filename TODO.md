@@ -14,9 +14,12 @@
 
 ## Conversão e estrutura institucional
 - [x] Incluir navegação, proposta de valor, chamadas para ação, seção de contato e rodapé institucional.
-- [x] Exibir um formulário demonstrativo, sem simular envio de mensagens, e usar o canal WhatsApp comercial anteriormente publicado para contato.
+- [x] Exibir um formulário de contato funcional que prepara uma mensagem no WhatsApp comercial com nome, e-mail, segmento e objetivo preenchidos; exigir esses campos antes de abrir a conversa e não enviar os dados a um servidor.
 - [x] Garantir uma experiência responsiva para dispositivos móveis e desktop.
 
-## Logo, favicon e contato rápido
-- [x] Remover o fundo branco da logo fornecida, preservando o símbolo, os textos, as cores e as proporções, e usar a versão transparente no cabeçalho, no rodapé e no favicon.
-- [x] Adicionar um botão flutuante do WhatsApp que abre uma conversa com o contato comercial já publicado no site anterior (+55 77 98818-0629), sem reutilizar a mensagem antiga sobre clínicas de estética.
+## Identidade visual e contato pelo WhatsApp
+- [x] Preservar a logo transparente fornecida para o favicon e substituir o logo grande do site por uma versão horizontal vetorial compacta no cabeçalho e rodapé.
+- [x] Substituir a logo grande por uma versão horizontal compacta e responsiva no cabeçalho e rodapé.
+- [x] Manter o WhatsApp comercial +55 77 98818-0629 como único canal de contato e remover o botão flutuante e os links que abriam uma conversa direta sem passar pelo formulário.
+- [x] Abrir o WhatsApp somente depois do envio do formulário completo, com os dados preparados em uma mensagem codificada para revisão do usuário.
+- [x] Trocar a ilustração da hero por uma arte abstrata em tons azuis e reorganizar a composição móvel para reduzir sobreposições e excesso de altura.

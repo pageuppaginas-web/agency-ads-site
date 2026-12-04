@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-labelledby="title desc">
+  <title id="title">AGENCY ADS BRASIL</title>
+  <desc id="desc">Símbolo azul de crescimento ao lado do nome AGENCY ADS BRASIL.</desc>
+  <defs>
+    <linearGradient id="mark" x1="4" y1="58" x2="54" y2="4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#176DF2"/>
+      <stop offset="1" stop-color="#0B1734"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 52 29 9l15 29-9-6-6-11-13 25 20-10 12 7-41 9Z" fill="url(#mark)"/>
+  <path d="m35 35 17-17v11l10-14V4L37 29Z" fill="#176DF2"/>
+  <path d="M11 57h43" fill="none" stroke="#176DF2" stroke-linecap="round" stroke-width="2"/>
+  <text x="72" y="32" fill="#0B1734" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" letter-spacing="-.7">AGENCY ADS</text>
+  <text x="73" y="50" fill="#176DF2" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="2.3">BRASIL · MARKETING DIGITAL</text>
+</svg>
